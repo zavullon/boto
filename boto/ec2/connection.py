@@ -768,7 +768,7 @@ class EC2Connection(AWSQueryConnection):
                       user_data=None, addressing_type=None,
                       instance_type='m1.small', placement=None,
                       kernel_id=None, ramdisk_id=None,
-                      monitoring_enabled=False, ram_monitoring=False,
+                      monitoring_enabled=False, ram_monitoring=False, gpu_monitoring=False,
                       subnet_id=None,
                       block_device_map=None,
                       disable_api_termination=False,
@@ -867,6 +867,10 @@ class EC2Connection(AWSQueryConnection):
 
         :type ram_monitoring: bool
         :param ram_monitoring: Enable RAM CloudWatch monitoring on
+            the instance.
+
+        :type gpu_monitoring: bool
+        :param gpu_monitoring: Enable GPU CloudWatch monitoring on
             the instance.
 
         :type subnet_id: string
@@ -1009,6 +1013,8 @@ class EC2Connection(AWSQueryConnection):
             params['Monitoring.Enabled'] = 'true'
         if ram_monitoring:
             params['RamMonitoring'] = 'true'
+        if gpu_monitoring:
+            params['GpuMonitoring'] = 'true'
         if subnet_id:
             params['SubnetId'] = subnet_id
         if private_ip_address:
